@@ -10,8 +10,10 @@ cabeceras = peticion.headers
 print(f"Estado: {estado_codigo}")
 for nombre, valor in cabeceras.items():
     print(f"{nombre}: {valor}")
-
-if "Strict-Transport-Security" in cabeceras:
-    print(" [OK] Strict-Transport-Security esta presente")
-else:
-    print("[ERROR] Strict-Transport-Security no se encuentra")
+print("****************")
+cabeceras_seguridad = ["Strict-Transport-Security", "Content-Security-Policy", "X-Frame-Options"]
+for cabecera in cabeceras_seguridad:
+    if cabecera in cabeceras:
+        print(f"[OK] {cabecera} esta presente")
+    else:
+        print(f" [FALTA] {cabecera} no esta presente")
