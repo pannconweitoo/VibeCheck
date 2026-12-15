@@ -10,7 +10,7 @@ cabeceras = peticion.headers
 print(f"Estado: {estado_codigo}")
 for nombre, valor in cabeceras.items():
     print(f"{nombre}: {valor}")
-print("****************")
+
 cabeceras_seguridad = {
 
     "Strict-Transport-Security": "Habilita la cabecera Strict-Transport-Security: max-age=31536000",
@@ -23,3 +23,12 @@ for cabecera, consejo in cabeceras_seguridad.items():
         print(f"[OK] {cabecera} esta presente")
     else:
         print(f"\n[FALTA] {cabecera} no esta presente.\n[CONSEJO]: {consejo}")
+
+cookies = peticion.cookies
+
+for cookie in cookies:
+    if cookie.secure:
+        print(f"\n[OK] {cookie.name}: es seguro")
+    else:
+        print(f"\n[FALTA] {cookie.name}: es inseguro")
+
