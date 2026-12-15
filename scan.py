@@ -11,9 +11,15 @@ print(f"Estado: {estado_codigo}")
 for nombre, valor in cabeceras.items():
     print(f"{nombre}: {valor}")
 print("****************")
-cabeceras_seguridad = ["Strict-Transport-Security", "Content-Security-Policy", "X-Frame-Options"]
-for cabecera in cabeceras_seguridad:
+cabeceras_seguridad = {
+
+    "Strict-Transport-Security": "Habilita la cabecera Strict-Transport-Security: max-age=31536000",
+      "Content-Security-Policy":"Configura la cabecera Content-Security-Policy: default-src 'self' (ajustada a tus dominios de confianza) para bloquear la ejecución de scripts no autorizados y prevenir ataques XSS."
+      , "X-Frame-Options":"Habilita X-Frame-Options: DENY en tu servidor web para impedir que tu página sea cargada en iframes externos y prevenir ataques de Clickjacking."
+      }
+
+for cabecera, consejo in cabeceras_seguridad.items():
     if cabecera in cabeceras:
         print(f"[OK] {cabecera} esta presente")
     else:
-        print(f" [FALTA] {cabecera} no esta presente")
+        print(f"\n[FALTA] {cabecera} no esta presente.\n[CONSEJO]: {consejo}")
