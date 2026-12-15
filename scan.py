@@ -28,7 +28,10 @@ cookies = peticion.cookies
 
 for cookie in cookies:
     if cookie.secure:
-        print(f"\n[OK] {cookie.name}: es seguro")
+        print(f"\n[OK] {cookie.name}: tiene secure")
     else:
-        print(f"\n[FALTA] {cookie.name}: es inseguro")
-
+        print(f"\n[FALTA] {cookie.name}: no tiene secure")
+    if cookie.has_nonstandard_attr("HttpOnly"):
+        print(f"\n[OK] {cookie.name}: Tiene HttpOnly")
+    else:
+        print(f"\n[FALTA] {cookie.name}: No tiene HttpOnly\n[CONSEJO] Agrega HttpOnly al crear la cookie, para que un script inyectado no pueda leerla y robar la sesión.")
