@@ -20,18 +20,22 @@ cabeceras_seguridad = {
 
 for cabecera, consejo in cabeceras_seguridad.items():
     if cabecera in cabeceras:
-        print(f"[OK] {cabecera} esta presente")
+        print(f"[OK] {cabecera} Esta presente")
     else:
-        print(f"\n[FALTA] {cabecera} no esta presente.\n[CONSEJO]: {consejo}")
+        print(f"\n[FALTA] {cabecera} No esta presente.\n[CONSEJO]: {consejo}")
 
 cookies = peticion.cookies
 
 for cookie in cookies:
     if cookie.secure:
-        print(f"\n[OK] {cookie.name}: tiene secure")
+        print(f"\n[OK] {cookie.name}: Tiene secure")
     else:
-        print(f"\n[FALTA] {cookie.name}: no tiene secure")
+        print(f"\n[FALTA] {cookie.name}: No tiene secure\n[CONSEJO] Agrega Secure al crear la cookie, para que solo viaje por HTTPS y nadie pueda verla en una conexión sin cifrar")
     if cookie.has_nonstandard_attr("HttpOnly"):
         print(f"\n[OK] {cookie.name}: Tiene HttpOnly")
     else:
         print(f"\n[FALTA] {cookie.name}: No tiene HttpOnly\n[CONSEJO] Agrega HttpOnly al crear la cookie, para que un script inyectado no pueda leerla y robar la sesión.")
+    if cookie.has_nonstandard_attr("SameSite"):
+        print(f"\n[OK] {cookie.name}: Tiene SameSite")
+    else:
+        print(f"\n[FALTA] {cookie.name}: No tiene SameSite\n[CONSEJO] Agrega SameSite=Lax al crear la cookie, para que otros sitios no puedan usarla en tu nombre")
